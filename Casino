@@ -1,0 +1,50 @@
+fun main() {
+    val apuestaNumero = 23
+    val apuestaColor = "rojo"
+    val apuestaDocena = 2
+
+    println("Apuesta -> N°: $apuestaNumero | Color: $apuestaColor | Docena: $apuestaDocena")
+
+    val rojos = listOf(1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36)
+    val num = (0..36).random()
+
+    val colorGanador = when {
+        num == 0 -> "verde"
+        rojos.contains(num) -> "rojo"
+        else -> "negro"
+    }
+
+    val docenaGanadora = when {
+        num in 1..12 -> 1
+        num in 13..24 -> 2
+        num in 25..36 -> 3
+        else -> 0
+    }
+
+    var totalPuntos = 0
+    println("Salió el $num ($colorGanador)\n")
+
+    if (apuestaNumero == num) {
+        totalPuntos += 50
+        println("¡Acertaste el número! (+50)")
+    } else {
+        println("Número incorrecto")
+    }
+
+    if (apuestaColor == colorGanador) {
+        totalPuntos += 20
+        println("¡Acertaste el color! (+20)")
+    } else {
+        println("Color incorrecto")
+    }
+
+    if (apuestaDocena == docenaGanadora) {
+        totalPuntos += 30
+        println("¡Acertaste la docena! (+30)")
+    } else {
+        println("Docena incorrecta")
+    }
+
+    println("\nPuntaje total: $totalPuntos")
+}
+  
